@@ -1,0 +1,74 @@
+[app]
+timezone = "Asia/Shanghai"
+state_db = "../data/state.db"
+playwright_after_failures = 2
+
+[thresholds]
+yellow_daily = 3.0
+red_daily = 5.0
+yellow_5d = 5.0
+red_10d = 8.0
+new_high_window = 60
+
+[lark.base]
+enabled = false
+base_token = ""
+base_name = "大宗商品价格监控 Demo"
+folder_token = ""
+create_if_missing = false
+identity = "bot"
+
+[lark.im]
+enabled = false
+chat_id = ""
+user_id = ""
+identity = "bot"
+
+[[commodities]]
+code = "CU_CATHODE_1"
+name = "1#电解铜"
+unit = "元/吨"
+spec = "生意社参考价: 铜"
+primary_url = "https://cu.100ppi.com/"
+primary_reference_name = "铜"
+backup_url = "https://m.ccmn.cn/"
+backup_reference_name = "1#铜"
+enabled = true
+
+[[commodities]]
+code = "NI_1"
+name = "1#镍"
+unit = "元/吨"
+spec = "生意社参考价: 镍"
+primary_url = "https://ni.100ppi.com/"
+primary_reference_name = "镍"
+backup_url = "https://m.ccmn.cn/"
+backup_reference_name = "1#镍"
+enabled = true
+
+[[commodities]]
+code = "RB_HRB400"
+name = "螺纹钢"
+unit = "元/吨"
+spec = "生意社参考价: 螺纹钢"
+primary_url = "https://hrb.100ppi.com/"
+primary_reference_name = "螺纹钢"
+enabled = true
+
+[[commodities]]
+code = "HRC_Q235B"
+name = "热轧板卷"
+unit = "元/吨"
+spec = "生意社参考价: 热轧板卷"
+primary_url = "https://rejuan.100ppi.com/"
+primary_reference_name = "热轧板卷"
+enabled = true
+
+[[commodities]]
+code = "IO_AUS_62"
+name = "铁矿石(澳)"
+unit = "元/吨"
+spec = "生意社参考价: 铁矿石(澳)"
+primary_url = "https://ironore.100ppi.com/"
+primary_reference_name = "铁矿石(澳)"
+enabled = true

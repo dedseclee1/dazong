@@ -1,0 +1,2 @@
+"""Commodity price monitoring demo."""
+

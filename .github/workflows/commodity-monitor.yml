@@ -1,0 +1,55 @@
+name: Commodity Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 9 * * 1-5"
+    - cron: "40 9 * * 1-5"
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+    env:
+      CM_TIMEZONE: Asia/Shanghai
+      CM_STATE_DB: ../data/state.db
+      CM_BASE_ENABLED: "true"
+      CM_BASE_TOKEN: ${{ secrets.FEISHU_BASE_TOKEN }}
+      CM_BASE_IDENTITY: bot
+      CM_IM_ENABLED: ${{ secrets.FEISHU_CHAT_ID != '' || secrets.FEISHU_USER_ID != '' }}
+      CM_IM_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
+      CM_IM_USER_ID: ${{ secrets.FEISHU_USER_ID }}
+      CM_IM_IDENTITY: bot
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          npm install -g @larksuite/cli
+
+      - name: Init lark-cli bot profile
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+        run: |
+          test -n "$FEISHU_APP_ID"
+          test -n "$FEISHU_APP_SECRET"
+          printf '%s' "$FEISHU_APP_SECRET" | lark-cli config init --app-id "$FEISHU_APP_ID" --app-secret-stdin --brand feishu
+
+      - name: Run monitor
+        run: |
+          commodity-monitor run --config config/demo.example.toml
+
